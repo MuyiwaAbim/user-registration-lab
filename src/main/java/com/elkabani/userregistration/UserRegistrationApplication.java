@@ -10,10 +10,16 @@ public class UserRegistrationApplication {
     public static void main(String[] args) {
 
         ApplicationContext context = SpringApplication.run(UserRegistrationApplication.class, args);
-        var userService = context.getBean(UserService.class);
+
+
+        UserService userService = context.getBean(UserService.class);
+
+        //  Registering two different users
         userService.registerUser(new User(1L, "John Doe",  "jdoe@example.com", "password123"));
         userService.registerUser(new User(2L, "Jane Smith",  "jsmith@example.com", "password456"));
-     //   userService.registerUser(new User(1L, "John Doe",  "jdoe@example.com", "password123"));
-    }
 
+        // Trying to register a duplicate user
+        userService.registerUser(new User(1L, "John Doe",  "jdoe@example.com", "password123"));
+
+    }
 }
